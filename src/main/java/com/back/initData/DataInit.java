@@ -32,6 +32,7 @@ public class DataInit {
         return args -> {
             self.makeBaseMembers();
             self.makeBasePosts();
+            self.makeBasePostComments();
         };
     }
 
@@ -65,6 +66,30 @@ public class DataInit {
         Post post4=postService.write(user2Member,"내용1","제목1");
         Post post5=postService.write(user2Member,"내용2","제목2");
         Post post6=postService.write(user3Member,"내용1","제목1");
+
+    }
+
+    @Transactional
+    public void makeBasePostComments(){
+        Member user1Member = memberService.findByUsername("user1").get();
+        Member user2Member = memberService.findByUsername("user2").get();
+        Member user3Member = memberService.findByUsername("user3").get();
+
+        Post post1=postService.findById(1).get();
+        Post post2=postService.findById(2).get();
+        Post post3=postService.findById(3).get();
+        Post post4=postService.findById(4).get();
+
+        if (post1.hasComments()) return;
+
+        post1.addComment("댓글1",user1Member);
+        post1.addComment("댓글2",user2Member);
+        post1.addComment("댓글3",user3Member);
+        post2.addComment("댓글4",user2Member);
+        post2.addComment("댓글5",user2Member);
+        post3.addComment("댓글6",user3Member);
+        post3.addComment("댓글7",user1Member);
+        post4.addComment("댓글8",user1Member);
 
     }
 

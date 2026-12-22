@@ -6,6 +6,8 @@ import com.back.repository.PostRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.Optional;
+
 @Service
 @RequiredArgsConstructor //final 필드를 받는 생성자 자동생성
 public class PostService {
@@ -19,5 +21,11 @@ public class PostService {
         Post post=new Post(author,content, title);
         return postRepository.save(post);
     }
+
+
+    public Optional<Post> findById(int id){
+        return postRepository.findById(id);
+    }
+
 
 }

@@ -1,0 +1,29 @@
+package com.back.entity;
+
+import com.back.jpa.entity.BaseIdAndTime;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.ManyToOne;
+import lombok.NoArgsConstructor;
+
+import static jakarta.persistence.FetchType.LAZY;
+
+@Entity
+@NoArgsConstructor
+public class PostComment extends BaseIdAndTime {
+    @ManyToOne(fetch = LAZY)
+    private Post post;
+
+    @ManyToOne(fetch = LAZY)
+    private Member author;
+
+    @Column(columnDefinition = "LONGTEXT")
+    private String content;
+
+    public PostComment(Post post, Member author, String content){
+        this.author=author;
+        this.post=post;
+        this.content=content;
+    }
+
+}
