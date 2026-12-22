@@ -3,9 +3,10 @@ package com.back.boundedContext.member.entity;
 import com.back.global.jpa.entity.BaseIdAndTime;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-
+import lombok.Getter;
 import lombok.NoArgsConstructor;
 
+@Getter
 @Entity
 @NoArgsConstructor //public Member() { }, 기본생성자를 자동으로 만든다.
 public class Member extends BaseIdAndTime {
