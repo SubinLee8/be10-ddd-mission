@@ -19,6 +19,7 @@ public class PostService {
 
     public Post write(Member author, String content, String title){
         Post post=new Post(author,content, title);
+        author.increaseActivityScore(3);
         return postRepository.save(post);
     }
 
