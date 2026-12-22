@@ -1,7 +1,9 @@
 package com.back.initData;
 
 import com.back.entity.Member;
+import com.back.entity.Post;
 import com.back.service.MemberService;
+import com.back.service.PostService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.context.annotation.Bean;
@@ -9,22 +11,27 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.Optional;
+
 @Configuration //스프링 설정용 클래스
 @Slf4j
 public class DataInit {
     private final DataInit self;
     private final MemberService memberService;
+    private final PostService postService;
 
     //자기자신의 프록시를 주입받고있기 때문에 @Lazy를 써야 순환문제가 일어나지 않음.
-    public DataInit(@Lazy DataInit self, MemberService memberService) {
+    public DataInit(@Lazy DataInit self, MemberService memberService, PostService postService) {
         this.self = self;
         this.memberService = memberService;
+        this.postService=postService;
     }
 
     @Bean
     public ApplicationRunner baseInitDataRunner() {
         return args -> {
             self.makeBaseMembers();
+            self.makeBasePosts();
         };
     }
 
@@ -43,6 +50,22 @@ public class DataInit {
         Member user1Member = memberService.join("user1", "1234", "유저1");
         Member user2Member = memberService.join("user2", "1234", "유저2");
         Member user3Member = memberService.join("user3", "1234", "유저3");
+    }
+
+    @Transactional
+    public void makeBasePosts(){
+        if (postService.count() > 0) return;
+        Member user1Member = memberService.findByUsername("user1").get();
+        Member user2Member = memberService.findByUsername("user2").get();
+        Member user3Member = memberService.findByUsername("user3").get();//isPresent() 검사가 없는 'Optional.get()'
+
+        Post post1=postService.write(user1Member,"내용1","제목1");
+        Post post2=postService.write(user1Member,"내용2","제목2");
+        Post post3=postService.write(user1Member,"내용3","제목3");
+        Post post4=postService.write(user2Member,"내용1","제목1");
+        Post post5=postService.write(user2Member,"내용2","제목2");
+        Post post6=postService.write(user3Member,"내용1","제목1");
+
     }
 
 
