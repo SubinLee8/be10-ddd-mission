@@ -1,7 +1,7 @@
 package com.back.boundedContext.member.in;
 
 import com.back.boundedContext.member.domain.Member;
-import com.back.boundedContext.member.app.MemberService;
+import com.back.boundedContext.member.app.MemberFacade;
 import com.back.shared.post.event.PostCommentCreatedEvent;
 import com.back.shared.post.event.PostCreatedEvent;
 import org.springframework.transaction.event.TransactionalEventListener;
@@ -16,7 +16,7 @@ import static org.springframework.transaction.annotation.Propagation.REQUIRES_NE
 @Component
 @RequiredArgsConstructor
 public class MemberEventListner {
-    private final MemberService memberService;
+    private final MemberFacade memberFacade;
 
     //eventPublisher.publish()가 실행되면 Spring의 이벤트 시스템에 이벤트가 등록되고,
     // @TransactionalEventListener가 붙어 있는 메서드 중
@@ -24,7 +24,7 @@ public class MemberEventListner {
     @TransactionalEventListener(phase = AFTER_COMMIT)
     @Transactional(propagation = REQUIRES_NEW)
     public void handle(PostCreatedEvent event) {
-        Member member = memberService.findById(event.getPost().getAuthorId()).get();
+        Member member = memberFacade.findById(event.getPost().getAuthorId()).get();
 
         member.increaseActivityScore(3);
     }
@@ -32,7 +32,7 @@ public class MemberEventListner {
     @TransactionalEventListener(phase = AFTER_COMMIT)
     @Transactional(propagation = REQUIRES_NEW)
     public void handle(PostCommentCreatedEvent event) {
-        Member member = memberService.findById(event.getPostComment().getAuthorId()).get();
+        Member member = memberFacade.findById(event.getPostComment().getAuthorId()).get();
 
         member.increaseActivityScore(1);
     }
