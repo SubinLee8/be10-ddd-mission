@@ -2,7 +2,8 @@ package com.back.boundedContext.member.domain;
 
 import com.back.global.jpa.entity.BaseIdAndTime;
 import com.back.shared.member.domain.SourceMember;
-import jakarta.persistence.Column;
+import com.back.shared.member.dto.MemberDto;
+import com.back.shared.member.event.MemberModifiedEvent;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import lombok.Getter;
@@ -18,6 +19,9 @@ public class Member extends SourceMember {
     public int increaseActivityScore(int amount) {
         setActivityScore(getActivityScore() + amount);
         //Basemember의 Activity가 protected이지만 자식이라 접근 가능
+
+        //이벤트 발행
+        publishEvent(new MemberModifiedEvent(new MemberDto(this)));
         return getActivityScore();
     }
 
