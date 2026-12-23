@@ -58,12 +58,12 @@ public class DataInit {
         Member user2Member = memberFacade.findByUsername("user2").get();
         Member user3Member = memberFacade.findByUsername("user3").get();//isPresent() 검사가 없는 'Optional.get()'
 
-        Post post1= postFacade.write(user1Member,"내용1","제목1");
-        Post post2= postFacade.write(user1Member,"내용2","제목2");
-        Post post3= postFacade.write(user1Member,"내용3","제목3");
-        Post post4= postFacade.write(user2Member,"내용1","제목1");
-        Post post5= postFacade.write(user2Member,"내용2","제목2");
-        Post post6= postFacade.write(user3Member,"내용1","제목1");
+        Post post1= postFacade.write(user1Member,"내용1","제목1").getData();
+        Post post2= postFacade.write(user1Member,"내용2","제목2").getData();
+        Post post3= postFacade.write(user1Member,"내용3","제목3").getData();
+        Post post4= postFacade.write(user2Member,"내용1","제목1").getData();
+        Post post5= postFacade.write(user2Member,"내용2","제목2").getData();
+        Post post6= postFacade.write(user3Member,"내용1","제목1").getData();
 
     }
 
