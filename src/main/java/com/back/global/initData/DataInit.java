@@ -4,6 +4,7 @@ import com.back.boundedContext.member.domain.Member;
 import com.back.boundedContext.post.domain.Post;
 import com.back.boundedContext.member.app.MemberFacade;
 import com.back.boundedContext.post.app.PostFacade;
+import com.back.global.dto.RsData;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.context.annotation.Bean;
@@ -57,6 +58,9 @@ public class DataInit {
         Member user1Member = memberFacade.findByUsername("user1").get();
         Member user2Member = memberFacade.findByUsername("user2").get();
         Member user3Member = memberFacade.findByUsername("user3").get();//isPresent() 검사가 없는 'Optional.get()'
+
+        RsData<Post> rs=postFacade.write(user1Member,"내용6","제목6");
+        log.debug("===결과메세지"+rs.getMsg());
 
         Post post1= postFacade.write(user1Member,"내용1","제목1").getData();
         Post post2= postFacade.write(user1Member,"내용2","제목2").getData();

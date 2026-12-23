@@ -27,7 +27,7 @@ public class PostWriteUseCase {
                         new PostDto(post)
                 )
         );
-        return new RsData<>("200-1","쓰기 성공! 보안 팁:%s".formatted(memberPolicy.getNeedToChangePasswordDays()),
+        return new RsData<>("200-1","%d번 쓰기 성공! 보안 팁:%s".formatted(post.getId(),memberPolicy.getNeedToChangePasswordDays()),
                 post);
     }
 }
