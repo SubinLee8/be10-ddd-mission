@@ -1,6 +1,7 @@
 package com.back.boundedContext.member.domain;
 
 import com.back.global.jpa.entity.BaseIdAndTime;
+import com.back.shared.member.domain.SourceMember;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
@@ -11,22 +12,16 @@ import lombok.NoArgsConstructor;
 @Entity
 @Table(name = "MEMBER_MEMBER") //테이블이름을 도메인과 다르게 지정, 구분하기위해
 @NoArgsConstructor //public Member() { }, 기본생성자를 자동으로 만든다.
-public class Member extends BaseIdAndTime {
-    //id, createDate, modifyDate을 갖게함.
-
-    @Column(unique=true)
-    private String username;
-    private String password;
-    private String nickname;
-    private int activityScore;
+public class Member extends SourceMember {
+    //원본데이터를 가지고옴
 
     public int increaseActivityScore(int amount) {
-        return this.activityScore += amount;
+        setActivityScore(getActivityScore() + amount);
+        //Basemember의 Activity가 protected이지만 자식이라 접근 가능
+        return getActivityScore();
     }
 
     public Member(String username, String password, String nickname){
-        this.username=username;
-        this.password=password;
-        this.nickname=nickname;
+        super(username, password, nickname);
     }
 }
