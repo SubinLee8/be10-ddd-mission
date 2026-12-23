@@ -1,6 +1,7 @@
 package com.back.boundedContext.post.app;
 
 import com.back.boundedContext.member.domain.Member;
+import com.back.boundedContext.member.domain.MemberPolicy;
 import com.back.boundedContext.post.domain.Post;
 import com.back.boundedContext.post.out.PostRepository;
 import com.back.global.dto.RsData;
@@ -15,6 +16,7 @@ import org.springframework.stereotype.Service;
 public class PostWriteUseCase {
     private final PostRepository postRepository;
     private final EventPublisher eventPublisher;
+    private final MemberPolicy memberPolicy;
 
     public RsData<Post> write(Member author, String content, String title){
         Post post=new Post(author,content, title);
@@ -25,6 +27,7 @@ public class PostWriteUseCase {
                         new PostDto(post)
                 )
         );
-        return new RsData<>("200-1","쓰기 성공",post);
+        return new RsData<>("200-1","쓰기 성공! 보안 팁:%s".formatted(memberPolicy.getNeedToChangePasswordDays()),
+                post);
     }
 }
