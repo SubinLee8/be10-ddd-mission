@@ -2,6 +2,7 @@ package com.back.boundedContext.market.domain;
 
 import com.back.global.jpa.entity.BaseIdAndTime;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
@@ -15,7 +16,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor //따로 생성자없어도
 @Getter
 public class Product extends BaseIdAndTime {
-    @ManyToOne
+    @ManyToOne (fetch = FetchType.LAZY)
     private MarketMember seller;
     //원본 종류, 원본 아이디
     private String sourceTypeCode;
