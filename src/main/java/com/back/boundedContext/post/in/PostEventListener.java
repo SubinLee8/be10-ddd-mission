@@ -19,12 +19,12 @@ public class PostEventListener {
     @TransactionalEventListener(phase = AFTER_COMMIT)
     @Transactional(propagation = REQUIRES_NEW)
     public void handle(MemberJoinedEvent event) {
-        postFacade.syncMember(event.getMemberDto());
+        postFacade.syncMember(event.getMember());
     }
 
     @TransactionalEventListener(phase = AFTER_COMMIT)
     @Transactional(propagation = REQUIRES_NEW)
     public void handle(MemberModifiedEvent event) {
-        postFacade.syncMember(event.getMemberDto());
+        postFacade.syncMember(event.getMember());
     }
 }
