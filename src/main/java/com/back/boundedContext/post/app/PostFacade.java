@@ -1,6 +1,5 @@
 package com.back.boundedContext.post.app;
 
-import com.back.boundedContext.member.domain.Member;
 import com.back.boundedContext.post.domain.Post;
 import com.back.boundedContext.post.domain.PostMember;
 import com.back.boundedContext.post.out.PostMemberRepository;
@@ -21,7 +20,7 @@ public class PostFacade {
     private final PostWriteUseCase postWriteUseCase;
 
     @Transactional
-    public RsData<Post> write(Member author, String content, String title){
+    public RsData<Post> write(PostMember author, String content, String title){
         return postWriteUseCase.write(author,content,title);
     }
 
@@ -48,6 +47,11 @@ public class PostFacade {
     @Transactional(readOnly = true)
     public Optional<Post> findById(int id){
         return postRepository.findById(id);
+    }
+
+    @Transactional(readOnly = true)
+    public Optional<PostMember> findMemberByUsername(String username) {
+        return postMemberRepository.findByUsername(username);
     }
 
 

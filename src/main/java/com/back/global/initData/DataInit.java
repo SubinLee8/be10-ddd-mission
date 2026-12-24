@@ -4,6 +4,7 @@ import com.back.boundedContext.member.domain.Member;
 import com.back.boundedContext.post.domain.Post;
 import com.back.boundedContext.member.app.MemberFacade;
 import com.back.boundedContext.post.app.PostFacade;
+import com.back.boundedContext.post.domain.PostMember;
 import com.back.global.dto.RsData;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.ApplicationRunner;
@@ -55,9 +56,9 @@ public class DataInit {
     @Transactional
     public void makeBasePosts(){
         if (postFacade.count() > 0) return;
-        Member user1Member = memberFacade.findByUsername("user1").get();
-        Member user2Member = memberFacade.findByUsername("user2").get();
-        Member user3Member = memberFacade.findByUsername("user3").get();//isPresent() 검사가 없는 'Optional.get()'
+        PostMember user1Member = postFacade.findMemberByUsername("user1").get();
+        PostMember user2Member = postFacade.findMemberByUsername("user2").get();
+        PostMember user3Member = postFacade.findMemberByUsername("user3").get();//isPresent() 검사가 없는 'Optional.get()'
 
         RsData<Post> rs=postFacade.write(user1Member,"내용6","제목6");
         log.debug("===결과메세지"+rs.getMsg());
@@ -73,9 +74,9 @@ public class DataInit {
 
     @Transactional
     public void makeBasePostComments(){
-        Member user1Member = memberFacade.findByUsername("user1").get();
-        Member user2Member = memberFacade.findByUsername("user2").get();
-        Member user3Member = memberFacade.findByUsername("user3").get();
+        PostMember user1Member = postFacade.findMemberByUsername("user1").get();
+        PostMember user2Member = postFacade.findMemberByUsername("user2").get();
+        PostMember user3Member = postFacade.findMemberByUsername("user3").get();
 
         Post post1= postFacade.findById(1).get();
         Post post2= postFacade.findById(2).get();

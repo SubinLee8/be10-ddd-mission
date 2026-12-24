@@ -3,12 +3,11 @@ package com.back.boundedContext.post.domain;
 
 
 import com.back.shared.member.domain.ReplicaMember;
-import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
-import lombok.Setter;
+
 
 import java.time.LocalDateTime;
 

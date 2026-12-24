@@ -3,6 +3,7 @@ package com.back.boundedContext.post.app;
 import com.back.boundedContext.member.domain.Member;
 import com.back.boundedContext.member.domain.MemberPolicy;
 import com.back.boundedContext.post.domain.Post;
+import com.back.boundedContext.post.domain.PostMember;
 import com.back.boundedContext.post.out.PostRepository;
 import com.back.global.dto.RsData;
 import com.back.global.eventPublisher.EventPublisher;
@@ -20,7 +21,8 @@ public class PostWriteUseCase {
     //private final MemberPolicy memberPolicy; -> 이제 직접 가져오지않는다.
     private final MemberApiClient memberApiClient;
 
-    public RsData<Post> write(Member author, String content, String title){
+    public RsData<Post> write(PostMember
+                                      author, String content, String title){
         Post post=new Post(author,content, title);
         //author.increaseActivityScore(3);
         postRepository.save(post);

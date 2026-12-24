@@ -1,6 +1,5 @@
 package com.back.boundedContext.post.domain;
 
-import com.back.boundedContext.member.domain.Member;
 import com.back.global.jpa.entity.BaseIdAndTime;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -20,12 +19,12 @@ public class PostComment extends BaseIdAndTime {
     private Post post;
 
     @ManyToOne(fetch = LAZY)
-    private Member author;
+    private PostMember author;
 
     @Column(columnDefinition = "LONGTEXT")
     private String content;
 
-    public PostComment(Post post, Member author, String content){
+    public PostComment(Post post, PostMember author, String content){
         this.author=author;
         this.post=post;
         this.content=content;

@@ -1,6 +1,5 @@
 package com.back.boundedContext.post.domain;
 
-import com.back.boundedContext.member.domain.Member;
 import com.back.global.jpa.entity.BaseIdAndTime;
 import com.back.shared.post.dto.PostCommentDto;
 import com.back.shared.post.event.PostCommentCreatedEvent;
@@ -21,7 +20,7 @@ import static jakarta.persistence.FetchType.LAZY;
 @Table(name = "POST_POST")
 public class Post extends BaseIdAndTime {
     @ManyToOne(fetch = LAZY)
-    private Member author;
+    private PostMember author;
     //Post가 Member를 직접 참조하면 회원 구조를 변경할 때 글 코드가 영향을 받으므로 좋지 않다.
 
     @Column(columnDefinition = "LONGTEXT")
@@ -33,13 +32,13 @@ public class Post extends BaseIdAndTime {
     @OneToMany(mappedBy = "post", cascade = {PERSIST, REMOVE}, orphanRemoval = true)
     private List<PostComment> comments = new ArrayList<>(); //댓글 0일 때 초기화
 
-    public Post(Member author, String content, String title){
+    public Post(PostMember author, String content, String title){
         this.author=author;
         this.content=content;
         this.title=title;
     }
 
-    public PostComment addComment(String content, Member author){
+    public PostComment addComment(String content, PostMember author){
         PostComment postComment =new PostComment(this, author, content);
         comments.add(postComment);
         //author.increaseActivityScore(1);
