@@ -7,6 +7,7 @@ import com.back.boundedContext.post.out.PostRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -14,6 +15,14 @@ import java.util.Optional;
 public class PostSupport {
     private final PostRepository postRepository;
     private final PostMemberRepository postMemberRepository;
+
+    public List<Post> findAll() {
+        return postRepository.findAll();
+    }
+
+    public List<Post> findByOrderByIdDesc() {
+        return postRepository.findByOrderByIdDesc();
+    }
 
     public long count() {
         return postRepository.count();
