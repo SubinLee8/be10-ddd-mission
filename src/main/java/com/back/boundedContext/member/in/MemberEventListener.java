@@ -15,7 +15,7 @@ import static org.springframework.transaction.annotation.Propagation.REQUIRES_NE
 
 @Component
 @RequiredArgsConstructor
-public class MemberEventListner {
+public class MemberEventListener {
     private final MemberFacade memberFacade;
 
     //eventPublisher.publish()가 실행되면 Spring의 이벤트 시스템에 이벤트가 등록되고,
