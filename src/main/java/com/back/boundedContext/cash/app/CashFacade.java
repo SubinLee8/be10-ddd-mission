@@ -4,6 +4,7 @@ import com.back.boundedContext.cash.app.useCase.CashCreateWalletUseCase;
 import com.back.boundedContext.cash.app.useCase.CashSyncMemberUseCase;
 import com.back.boundedContext.cash.domain.CashMember;
 import com.back.boundedContext.cash.domain.Wallet;
+import com.back.shared.cash.dto.CashMemberDto;
 import com.back.shared.member.dto.MemberDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -23,8 +24,9 @@ public class CashFacade {
         return cashSyncMemberUseCase.syncMember(member);
     }
 
+    //리스너에게 받기 때문에 dto로 전달됨.
     @Transactional
-    public Wallet createWallet(CashMember holder) {
+    public Wallet createWallet(CashMemberDto holder) {
         return cashCreateWalletUseCase.createWallet(holder);
     }
 
