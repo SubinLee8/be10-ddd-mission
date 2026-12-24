@@ -1,10 +1,12 @@
 package com.back.boundedContext.market.app;
 
 import com.back.boundedContext.market.app.usecase.MarketCreateCartUseCase;
+import com.back.boundedContext.market.app.usecase.MarketCreateOrderUseCase;
 import com.back.boundedContext.market.app.usecase.MarketCreateProductUseCase;
 import com.back.boundedContext.market.app.usecase.MarketSyncMemberUseCase;
 import com.back.boundedContext.market.domain.Cart;
 import com.back.boundedContext.market.domain.MarketMember;
+import com.back.boundedContext.market.domain.Order;
 import com.back.boundedContext.market.domain.Product;
 import com.back.global.dto.RsData;
 import com.back.shared.market.dto.MarketMemberDto;
@@ -22,6 +24,7 @@ public class MarketFacade {
     private final MarketCreateProductUseCase marketCreateProductUseCase;
     private final MarketSupport marketSupport;
     private final MarketCreateCartUseCase marketCreateCartUseCase;
+    private final MarketCreateOrderUseCase marketCreateOrderUseCase;
 
     @Transactional
     public MarketMember syncMember(MemberDto member){
@@ -72,5 +75,15 @@ public class MarketFacade {
     @Transactional(readOnly = true)
     public Optional<MarketMember> findMemberByUsername(String username) {
         return marketSupport.findMemberByUsername(username);
+    }
+
+    @Transactional(readOnly = true)
+    public long ordersCount() {
+        return marketSupport.countOrders();
+    }
+
+    @Transactional
+    public RsData<Order> createOrder(Cart cart) {
+        return marketCreateOrderUseCase.createOrder(cart);
     }
 }
