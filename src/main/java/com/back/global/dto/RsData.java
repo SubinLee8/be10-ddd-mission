@@ -1,11 +1,12 @@
 package com.back.global.dto;
 
+import com.back.standard.modelType.ResultType;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 
 @Getter
 @AllArgsConstructor
-public class RsData<T> {
+public class RsData<T> implements ResultType {
     private String resultCode;
     private String msg;
     private T data; //어떤 데이터가 올지 모르니 제너릭으로 남긴다.
