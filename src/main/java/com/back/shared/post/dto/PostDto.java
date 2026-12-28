@@ -8,9 +8,7 @@ import lombok.Getter;
 import java.time.LocalDateTime;
 
 //DTO를 API통신에 보내기 위해서 JOSN 직렬화가  필요하다.
-@AllArgsConstructor(
-        onConstructor_ = @JsonCreator(mode = JsonCreator.Mode.PROPERTIES)
-)
+@AllArgsConstructor
 @Getter
 public class PostDto {
     private final int id;
@@ -21,15 +19,5 @@ public class PostDto {
     private final String title;
     private final String content;
 
-    public PostDto(Post post) {
-        this(
-                post.getId(),
-                post.getCreateDate(),
-                post.getModifyDate(),
-                post.getAuthor().getId(),
-                post.getAuthor().getNickname(),
-                post.getTitle(),
-                post.getContent()
-        );
-    }
+
 }

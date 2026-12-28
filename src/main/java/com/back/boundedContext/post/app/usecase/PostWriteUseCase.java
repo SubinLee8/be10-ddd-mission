@@ -26,7 +26,7 @@ public class PostWriteUseCase {
         postRepository.save(post);
         eventPublisher.publish(
                 new PostCreatedEvent(
-                        new PostDto(post)
+                        post.toDto()
                 )
         );
         return new RsData<>("200-1","%d번 쓰기 성공! 보안 팁:%s"

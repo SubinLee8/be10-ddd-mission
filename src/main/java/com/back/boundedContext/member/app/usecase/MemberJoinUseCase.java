@@ -24,11 +24,8 @@ public class MemberJoinUseCase {
         Member member = memberRepository.save(new Member(username, password, nickname));
 
         //포스트 멤버에도 저장되는 이벤트 발행
-        eventPublisher.publish(
-                new MemberJoinedEvent(
-                        new MemberDto(member)
-                )
-        );
+        eventPublisher.publish(new MemberJoinedEvent(member.toDto()));
+
         return new RsData<>("200-2","%d 회원 생성 성공".formatted(member.getId()),member);
     }
 }

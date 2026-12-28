@@ -21,11 +21,22 @@ public class Member extends SourceMember {
         //Basemember의 Activity가 protected이지만 자식이라 접근 가능
 
         //이벤트 발행
-        publishEvent(new MemberModifiedEvent(new MemberDto(this)));
+        publishEvent(new MemberModifiedEvent(toDto()));
         return getActivityScore();
     }
 
     public Member(String username, String password, String nickname){
         super(username, password, nickname);
+    }
+
+    public MemberDto toDto() {
+        return new MemberDto(
+                getId(),
+                getCreateDate(),
+                getModifyDate(),
+                getUsername(),
+                getNickname(),
+                getActivityScore()
+        );
     }
 }

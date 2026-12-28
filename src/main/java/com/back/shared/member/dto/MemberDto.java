@@ -9,18 +9,10 @@ import java.time.LocalDateTime;
 @Getter
 public class MemberDto {
     private int id;
+    private LocalDateTime createDate;
+    private LocalDateTime modifyDate;
     private String username;
     private String nickname;
     private int activityScore;
-    private LocalDateTime createDate;
-    private LocalDateTime modifyDate;
 
-    public MemberDto(Member member){
-        this.id=member.getId();
-        this.username=member.getUsername();
-        this.nickname=member.getNickname();
-        this.createDate=member.getCreateDate();
-        this.modifyDate=member.getCreateDate();
-        this.activityScore=member.getActivityScore();
-    }
 }
