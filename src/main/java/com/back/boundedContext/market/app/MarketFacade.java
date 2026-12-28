@@ -95,7 +95,9 @@ public class MarketFacade {
 
     @Transactional
     public void requestPayment(Order order, long pgPaymentAmount) {
-        order.requestPayment(pgPaymentAmount);
+        //Order의 멤버값은 lazy이기 때문에 비어있는 값임.
+        //이를 해결하기위해 직접 Order를 찾아서 거기에 requestPayment()
+        findOrderById(order.getId()).get().requestPayment(pgPaymentAmount);
     }
 
     @Transactional
