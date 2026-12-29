@@ -56,10 +56,11 @@ public class OrderItem extends BaseIdAndTime {
                 getSalePriceWithoutFee()
         );
     }
+    //실제 판매가격, 정산비율로 실제 시스템이 정산받을 가격을 구한다.
     public long getPayoutFee() {
         return MarketPolicy.calculatePayoutFee(getSalePrice(), getPayoutRate());
     }
-
+    //실제 판매가격, 정산비율로 실제 판매자가 정산받을 가격을 구한다.
     public long getSalePriceWithoutFee() {
         return MarketPolicy.calculateSalePriceWithoutFee(getSalePrice(), getPayoutRate());
     }
