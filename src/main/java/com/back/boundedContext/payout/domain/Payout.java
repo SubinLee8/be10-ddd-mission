@@ -52,7 +52,7 @@ public class Payout extends BaseIdAndTime {
     //정산 집행시간 기록
     public void completePayout() {
         this.payoutDate = LocalDateTime.now();
-
+        //캐쉬모듈과 정산모듈로 이벤트 보내서 입금 처리를 마무리하고 새 정산서를 만들어준다.
         publishEvent(
                 new PayoutCompletedEvent(
                         toDto()
