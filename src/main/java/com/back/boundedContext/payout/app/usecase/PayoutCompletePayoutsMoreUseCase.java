@@ -15,7 +15,7 @@ public class PayoutCompletePayoutsMoreUseCase {
     private final PayoutRepository payoutRepository;
     //완료된 정산서를 따라 실제로 돈을 옮기는 과정.
     public RsData<Integer> completePayoutsMore(int limit) {
-        //입금처리할 정산서들
+        //입출금 처리할 정산서들
         List<Payout> activePayouts = findActivePayouts(limit);
 
         if (activePayouts.isEmpty())
